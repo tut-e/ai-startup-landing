@@ -5,9 +5,108 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ai-startup-landing</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
   </head>
   <body>
-    <div id="app"></div>
+    <header class="header">
+      <div class="header__container container">
+        <a href="#" class="header__logo" aria-label="Home">
+          <img
+            src="/src/assets/icons/logo.svg"
+            alt="Logo"
+            width="38"
+            height="38"
+          />
+        </a>
+
+        <nav class="header__nav" id="header-nav" aria-label="Main navigation">
+          <ul class="header__menu">
+            <li class="header__item header__item--dropdown">
+              <button class="header__link" type="button" aria-expanded="false">
+                Features
+                <svg
+                  class="header__arrow"
+                  width="10"
+                  height="6"
+                  viewBox="0 0 10 6"
+                  fill="none"
+                >
+                  <path
+                    d="M1 1L5 5L9 1"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <ul class="header__submenu">
+                <li>
+                  <a href="#analytics" class="header__sublink">AI Analytics</a>
+                </li>
+                <li>
+                  <a href="#automation" class="header__sublink">Automation</a>
+                </li>
+              </ul>
+            </li>
+            <li class="header__item">
+              <a href="#developers" class="header__link">Developers</a>
+            </li>
+            <li class="header__item header__item--dropdown">
+              <button class="header__link" type="button" aria-expanded="false">
+                Company
+                <svg
+                  class="header__arrow"
+                  width="10"
+                  height="6"
+                  viewBox="0 0 10 6"
+                  fill="none"
+                >
+                  <path
+                    d="M1 1L5 5L9 1"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <ul class="header__submenu">
+                <li><a href="#about" class="header__sublink">About us</a></li>
+                <li><a href="#careers" class="header__sublink">Careers</a></li>
+              </ul>
+            </li>
+            <li class="header__item">
+              <a href="#blog" class="header__link">Blog</a>
+            </li>
+            <li class="header__item">
+              <a href="#changelog" class="header__link">Changelog</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <a href="#waitlist" class="btn-waitlist">
+            <span class="btn-waitlist__inner">Join waitlist</span>
+          </a>
+
+          <button
+            class="header__burger"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="header-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
