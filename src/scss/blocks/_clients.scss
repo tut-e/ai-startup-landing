@@ -1,0 +1,263 @@
+@use "../base/vars" as *;
+@use "../base/mixins" as *;
+
+.clients {
+  padding: 96px 0 110px;
+  overflow: hidden;
+
+  @include tablet {
+    padding: 80px 0 96px;
+  }
+
+  @include mobile {
+    padding: 64px 0 80px;
+  }
+
+  &__container {
+    max-width: 1000px;
+    text-align: center;
+  }
+
+  &__title {
+    margin-bottom: 18px;
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: $text-primary;
+
+    @include tablet {
+      font-size: 48px;
+    }
+
+    @include mobile {
+      margin-bottom: 14px;
+      font-size: 28px;
+    }
+  }
+
+  &__subtitle {
+    max-width: 440px;
+    margin: 0 auto 72px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+
+    @include mobile {
+      max-width: 310px;
+      margin-bottom: 48px;
+      font-size: 16px;
+    }
+  }
+}
+
+.testimonial {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: left;
+
+  @include tablet {
+    gap: 44px;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    text-align: center;
+  }
+
+  /* Фиолетовое свечение с адаптивной позицией */
+  &__glow {
+    position: absolute;
+    top: 50%;
+    left: 165px;
+    transform: translate(-50%, -50%);
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      rgba(140, 69, 255, 0.58) 0%,
+      rgba(98, 42, 182, 0.24) 55%,
+      rgba(2, 1, 3, 0) 100%
+    );
+    filter: blur(50px);
+    pointer-events: none;
+    z-index: 0;
+
+    /* Планшет: свечение расходится от середины блока с текстом */
+    @include tablet {
+      left: 64%;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(
+        50% 50% at 50% 50%,
+        rgba(140, 69, 255, 0.68) 0%,
+        rgba(98, 42, 182, 0.3) 55%,
+        rgba(2, 1, 3, 0) 100%
+      );
+      filter: blur(55px);
+    }
+
+    /* Мобилка: яркое свечение расходится от центра фотографии */
+    @include mobile {
+      top: 95px;
+      left: 50%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(
+        50% 50% at 50% 50%,
+        rgba(140, 69, 255, 0.72) 0%,
+        rgba(98, 42, 182, 0.32) 55%,
+        rgba(2, 1, 3, 0) 100%
+      );
+      filter: blur(48px);
+    }
+  }
+
+  &__media {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 217px;
+    height: 217px;
+
+    @include mobile {
+      width: 190px;
+      height: 190px;
+      margin: 0 auto;
+    }
+  }
+
+  &__avatar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #7848b8;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  /* Декоративные направляющие линии вокруг фото */
+  &__line {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+
+    &--top,
+    &--bottom {
+      left: -160px;
+      right: -540px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.22) 22%,
+        rgba(255, 255, 255, 0.22) 65%,
+        rgba(255, 255, 255, 0) 100%
+      );
+
+      @include mobile {
+        left: -90px;
+        right: -90px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.22) 30%,
+          rgba(255, 255, 255, 0.22) 70%,
+          rgba(255, 255, 255, 0) 100%
+        );
+      }
+    }
+
+    &--top {
+      top: 0;
+    }
+
+    &--bottom {
+      bottom: 0;
+    }
+
+    &--left,
+    &--right {
+      top: -95px;
+      bottom: -95px;
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.22) 28%,
+        rgba(255, 255, 255, 0.22) 72%,
+        rgba(255, 255, 255, 0) 100%
+      );
+
+      @include mobile {
+        top: -65px;
+        bottom: -65px;
+      }
+    }
+
+    &--left {
+      left: 0;
+    }
+
+    &--right {
+      right: 0;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 390px;
+
+    @include mobile {
+      max-width: 320px;
+    }
+  }
+
+  &__quote {
+    margin-bottom: 20px;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: $text-primary;
+
+    @include mobile {
+      font-size: 20px;
+      line-height: 1.45;
+    }
+  }
+
+  &__author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__name {
+    font-style: normal;
+    font-size: 16px;
+    font-weight: 400;
+    color: $text-primary;
+  }
+
+  &__role {
+    font-size: 14px;
+    color: $text-muted;
+  }
+}
