@@ -25,27 +25,12 @@
     z-index: 3;
   }
 
-  &__title {
-    max-width: 680px;
-    padding-bottom: 10px; // даёт место хвостику буквы «g» внутри маски градиента
-    margin-bottom: 10px; // было 20px — уменьшаем на 10px, чтобы отступ до подзаголовка не изменился
-    font-size: 82px;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.05em;
-    background: linear-gradient(180deg, #ffffff 42%, #b372cf 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  @include tablet {
+    padding-top: 72px;
+  }
 
-    @include tablet {
-      font-size: 64px;
-    }
-
-    @include mobile {
-      font-size: 46px;
-      line-height: 1.1;
-    }
+  @include mobile {
+    padding-top: 56px;
   }
 
   &__container {
@@ -94,10 +79,11 @@
   /* Градиентный заголовок */
   &__title {
     max-width: 680px;
-    margin-bottom: 20px;
+    padding-bottom: 10px; // даёт место хвостику буквы «g» внутри маски градиента
+    margin-bottom: 10px; // было 20px — уменьшаем на 10px, чтобы отступ до подзаголовка не изменился
     font-size: 82px;
     font-weight: 500;
-    line-height: 1.02;
+    line-height: 1.05;
     letter-spacing: -0.05em;
     background: linear-gradient(180deg, #ffffff 42%, #b372cf 100%);
     -webkit-background-clip: text;
@@ -110,7 +96,7 @@
 
     @include mobile {
       font-size: 46px;
-      line-height: 1.08;
+      line-height: 1.1;
     }
   }
 
