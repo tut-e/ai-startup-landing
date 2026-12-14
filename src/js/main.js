@@ -1,12 +1,4 @@
 import "../scss/main.scss";
-import logoUrl from "../assets/icons/logo.svg";
-import dashboardUrl from "../assets/images/hero-dashboard.png";
-
-const headerLogo = document.getElementById("header-logo");
-const heroDashboard = document.getElementById("hero-dashboard");
-
-if (headerLogo) headerLogo.src = logoUrl;
-if (heroDashboard) heroDashboard.src = dashboardUrl;
 
 const burger = document.querySelector(".header__burger");
 const nav = document.querySelector(".header__nav");
