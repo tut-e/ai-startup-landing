@@ -1,0 +1,31 @@
+// Шрифты
+$font-main:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  sans-serif;
+
+// Цвета фона
+$bg-primary: #020103;
+$bg-card: #09050e;
+$bg-glass: rgba(255, 255, 255, 0.03);
+
+// Акценты и свечение
+$accent-purple: #8c45ff;
+$accent-purple-light: #b385ff;
+
+// Текст
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.7);
+$text-muted: rgba(255, 255, 255, 0.5);
+
+// Границы
+$border-light: rgba(255, 255, 255, 0.15);
+$border-subtle: rgba(255, 255, 255, 0.1);
+
+// Контейнер и брейкпоинты
+$container-width: 1200px;
+$container-padding: 20px;
+
+$bp-tablet: 1024px;
+$bp-mobile: 768px;
