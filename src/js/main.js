@@ -35,3 +35,22 @@ if (billingToggle && prices.length) {
     });
   });
 }
+
+const ctaForm = document.querySelector(".cta__form");
+const ctaInput = document.querySelector(".cta__input");
+const ctaStatus = document.querySelector(".cta__status");
+
+if (ctaForm && ctaInput && ctaStatus) {
+  ctaForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = ctaInput.value.trim();
+
+    if (!email || !email.includes("@")) {
+      ctaStatus.textContent = "Please enter a valid email address.";
+      return;
+    }
+
+    ctaStatus.textContent = "You’re on the waitlist! Check your inbox soon.";
+    ctaInput.value = "";
+  });
+}
