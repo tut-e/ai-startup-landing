@@ -1,0 +1,307 @@
+@use "../base/vars" as *;
+@use "../base/mixins" as *;
+
+.pricing {
+  position: relative;
+  padding: 96px 0 110px;
+  overflow: hidden;
+
+  @include tablet {
+    padding: 80px 0 96px;
+  }
+
+  @include mobile {
+    padding: 64px 0 80px;
+  }
+
+  &__container {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+  }
+
+  &__title {
+    margin-bottom: 16px;
+    text-align: center;
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: $text-primary;
+
+    @include tablet {
+      font-size: 48px;
+    }
+
+    @include mobile {
+      font-size: 28px;
+    }
+  }
+
+  &__subtitle {
+    max-width: 440px;
+    margin: 0 auto 32px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+
+    @include mobile {
+      max-width: 310px;
+      font-size: 16px;
+    }
+  }
+
+  /* Переключатель Billed Yearly */
+  &__billing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 48px;
+
+    @include mobile {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__toggle {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    transition: background-color 0.25s ease;
+
+    &.is-active {
+      background-color: #8c45ff;
+    }
+  }
+
+  &__toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 0.25s ease;
+
+    .pricing__toggle.is-active & {
+      transform: translateX(14px);
+    }
+  }
+
+  &__billing-label {
+    font-size: 14px;
+    color: $text-secondary;
+  }
+
+  /* Сетка из 3 карточек */
+  &__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: stretch;
+
+    /* Общее фоновое свечение за карточками */
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85%;
+      height: 75%;
+      background: radial-gradient(
+        50% 50% at 50% 50%,
+        rgba(140, 69, 255, 0.35) 0%,
+        rgba(86, 36, 165, 0.14) 60%,
+        rgba(2, 1, 3, 0) 100%
+      );
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+  }
+}
+
+.pricing-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid $border-light;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 8, 22, 0.85) 0%,
+    rgba(6, 3, 12, 0.95) 100%
+  );
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+  }
+
+  @include mobile {
+    min-height: 430px;
+  }
+
+  /* Центральная акцентная карточка Pro */
+  &--featured {
+    border-color: rgba(168, 115, 255, 0.38);
+    background: linear-gradient(
+      180deg,
+      rgba(16, 9, 28, 0.9) 0%,
+      rgba(56, 23, 112, 0.78) 100%
+    );
+    box-shadow: 0 0 60px rgba(140, 69, 255, 0.22);
+
+    /* Декоративная сетка в нижней части карточки Pro */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 55%;
+      background-image:
+        linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.06) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.06) 1px,
+          transparent 1px
+        );
+      background-size: 36px 36px;
+      mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.85) 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.85) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+  }
+
+  &__header {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  &__name {
+    margin-bottom: 6px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+  }
+
+  &__price {
+    font-size: 16px;
+    font-weight: 400;
+    color: $text-secondary;
+  }
+
+  &__features {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  &__feature {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.85);
+
+    /* Аккуратная галочка на чистом CSS */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 5px;
+      width: 9px;
+      height: 5px;
+      border-left: 1.5px solid #ffffff;
+      border-bottom: 1.5px solid #ffffff;
+      transform: rotate(-45deg);
+    }
+  }
+
+  /* Кнопка внизу карточки */
+  &__btn {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    margin-top: auto;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid $border-light;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    &__inner,
+    &-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 400;
+      color: $text-primary;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.2s ease;
+    }
+
+    &:hover &-inner {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    &--primary &-inner {
+      background: rgba(140, 69, 255, 0.55);
+      box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    &--primary:hover &-inner {
+      background: rgba(140, 69, 255, 0.72);
+    }
+  }
+}

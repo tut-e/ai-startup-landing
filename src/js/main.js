@@ -19,3 +19,19 @@ dropdowns.forEach((item) => {
     btn.setAttribute("aria-expanded", isActive);
   });
 });
+
+const billingToggle = document.querySelector(".pricing__toggle");
+const prices = document.querySelectorAll(".pricing-card__price");
+
+if (billingToggle && prices.length) {
+  billingToggle.addEventListener("click", () => {
+    const isYearly = billingToggle.classList.toggle("is-active");
+    billingToggle.setAttribute("aria-checked", isYearly);
+
+    prices.forEach((priceEl) => {
+      priceEl.textContent = isYearly
+        ? priceEl.dataset.yearly
+        : priceEl.dataset.monthly;
+    });
+  });
+}
